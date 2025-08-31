@@ -1,4 +1,4 @@
-import { Form, useNavigation, Link, useActionData, useLoaderData } from "react-router-dom"
+import { Form, useNavigation, Link, useActionData, useLoaderData,  useNavigate } from "react-router-dom"
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth'
 import { useState } from "react"
 import googleLogo from '../assets/google.png'
@@ -11,13 +11,15 @@ import { auth } from "../Database";
 const LogIn: React.FC = () => {
     const loaderData = useLoaderData() as { message?: string };
     const navigaiton = useNavigation()
+     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const actionData = useActionData() as {error?: string; email?: string } | undefined;
     const provider = new GoogleAuthProvider();
 
     const signInWithGoogle = async () => {
         try {
-            signInWithPopup(auth, provider)
+            await signInWithPopup(auth, provider)
+            navigate('/host')
         }catch(error) {
             return error
         }        
