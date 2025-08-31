@@ -1,0 +1,83 @@
+How the shouldShowError function Work Step-by-Step:
+Parameter:
+
+Takes fieldName which is a key from our touchedFields object ('name', 'email', 'password', etc.)
+
+First Check: touchedFields[fieldName]:
+
+Looks at whether the field has been "touched" (visited) by the user
+
+Returns false immediately if the field hasn't been touched yet
+
+This prevents showing errors before the user interacts with the field
+
+Field-Specific Validation:
+
+Only if the field has been touched, it then checks the specific validation rule for that field:
+
+Name: !formData.name (must not be empty)
+
+Email: !formData.email (must not be empty)
+
+Password: formData.password.length < 6 (must be ≥6 characters)
+
+Confirm Password: formData.password !== formData.confirmPassword (must match password)
+
+Terms: !acceptedTerms (checkbox must be checked)
+
+Return Value:
+
+Returns true only if BOTH conditions are met:
+
+The field has been touched (touchedFields[fieldName] is true)
+
+The field fails its specific validation rule
+
+Practical Example:
+When a user first loads the page:
+
+All touchedFields are false
+
+shouldShowError() returns false for all fields → no errors shown
+
+When a user:
+
+Clicks in the name field but leaves it empty and tabs out:
+
+touchedFields.name becomes true
+
+!formData.name is true
+
+shouldShowError('name') returns true → shows error
+
+When passwords don't match:
+
+User types "123456" in password
+
+Types "12345" in confirm password and tabs out
+
+touchedFields.confirmPassword is true
+
+formData.password !== formData.confirmPassword is true
+
+shouldShowError('confirmPassword') returns true → shows error
+
+Visual Representation:
+Field	Touched?	Invalid?	showsError?
+name	false	true	false
+name	true	true	true
+email	true	false	false
+password	true	true	true
+terms	false	true	false
+Why This Approach Works Well:
+Clean Initial State: No errors shown until user interacts
+
+Gradual Validation: Errors appear as user moves through form
+
+Precise Control: Each field has its own validation rules
+
+Consistency: All fields follow the same pattern
+
+Submit Protection: When form is submitted, all fields are marked as touched
+
+This function gives us fine-grained control over when and where validation messages appear, creating a much more user-friendly experience than showing all errors immediately.
